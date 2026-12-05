@@ -1,3 +1,19 @@
 {
-  "type": "module"
+  "main": "index.mjs",
+  "type": "module",
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
+    "cheerio": "^1.2.0",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^1.0.0-rc.6",
+    "ink": "^8.0.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "seedrandom": "^3.0.5"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^1.0.0-rc.6",
+    "tsx": "^4.23.15"
+  }
 }
