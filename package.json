@@ -1,6 +1,21 @@
 {
-  "main": "index.mjs",
+  "name": "nrl-match-classifier",
+  "version": "1.0.0",
+  "description": "Scrapes NRL match statistics and trains a neural network that classifies match results.",
+  "private": true,
   "type": "module",
+  "scripts": {
+    "start": "tsx src/cli/index.tsx",
+    "status": "tsx src/cli/index.tsx status",
+    "scrape": "tsx src/cli/index.tsx scrape",
+    "experiment": "tsx src/cli/index.tsx experiment",
+    "train": "tsx src/cli/index.tsx train",
+    "predict": "tsx src/cli/index.tsx predict",
+    "db:push": "drizzle-kit push",
+    "db:generate": "drizzle-kit generate",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
   "dependencies": {
     "@tensorflow/tfjs": "^4.22.0",
     "cheerio": "^1.2.0",
@@ -12,8 +27,12 @@
     "seedrandom": "^3.0.5"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/seedrandom": "^3.0.8",
     "drizzle-kit": "^1.0.0-rc.6",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }
