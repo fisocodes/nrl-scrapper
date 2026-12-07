@@ -23,7 +23,7 @@ describe("parseCommand", () => {
     });
     assert.deepEqual(parseCommand(["train", "--layers", "0"]), {
       name: "train",
-      options: { hiddenLayers: [], epochs: 30, seed: 1 },
+      options: { hiddenLayers: [], epochs: 40, seed: 1 },
     });
   });
 

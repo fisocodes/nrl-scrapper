@@ -26,8 +26,8 @@ export const DEFAULT_EXPERIMENT_PLAN: ExperimentPlan = {
 
 /** Final model: the architecture and epoch count chosen from the experiments. */
 export const DEFAULT_FINAL_MODEL = {
-  hiddenLayers: [8] as readonly number[],
-  epochs: 30,
+  hiddenLayers: [16] as readonly number[],
+  epochs: 40,
   seed: 1,
   batchSize: 32,
 };

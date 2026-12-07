@@ -46,7 +46,7 @@ Run `npm start` to open the interactive menu, or run a command directly:
 | `npm run status` | Matches stored and the saved model |
 | `npm run scrape -- --from 2015 --to 2026` | Downloads and stores the finished matches of those seasons (`--season 2026` for one) |
 | `npm run experiment` | Compares network architectures on the validation set |
-| `npm run train -- --layers 8 --epochs 30` | Trains the final model, evaluates it once on the test set and saves it |
+| `npm run train -- --layers 16 --epochs 40` | Trains the final model, evaluates it once on the test set and saves it |
 | `npm run predict -- 20261110110` | Classifies a stored match with the saved model |
 
 Options left out are asked for interactively. Run `npm start -- help` for the full list.
@@ -66,6 +66,10 @@ Options left out are asked for interactively. Run `npm start -- help` for the fu
 - **Normalization**: each input is standardized with the mean and standard deviation of the training set only; those values are saved with the model.
 - **Training**: Adam (learning rate 0.001), binary cross-entropy, batches of 32. During the experiments, training stops after 15 epochs without improvement in validation loss.
 - **Baseline**: every result is shown next to the accuracy of always answering "home team won".
+
+## Results
+
+With 1909 matches from the 2013–2026 seasons (7 draws left out), every architecture in the grid reached between 86.9 % and 87.6 % mean validation accuracy, against 59.3 % for the baseline. The default final model is one hidden layer of 16 neurons trained for 40 epochs: it tied for the best validation accuracy (87.6 %) and reached its lowest validation loss after about 40 epochs. On the test set it scored 83.9 % (240 of 286 matches), against 53.1 % for the baseline. Line breaks and all run metres were the most important inputs. A network with no hidden layer reached the same validation accuracy, so the relation between these statistics and the result is almost linear.
 
 ## Project structure
 
