@@ -76,14 +76,12 @@ With 1909 matches from the 2013–2026 seasons (7 draws left out), every archite
 
 ## Comparison with other classifiers
 
-`npm run compare` trains two classic classifiers on the same 11 inputs and the same training, validation and test sets as the network, then shows the three side by side.
+`npm run compare` trains two classic classifiers from [ml.js](https://github.com/mljs) on the same 11 standardized inputs and the same training, validation and test sets as the network, then shows the three side by side.
 
-- **Decision tree** (CART with the Gini index): asks questions such as "line breaks (home − away) ≤ 0.5?" until it reaches a leaf with the majority result. It uses the raw values, so its rules read in real units; the first levels are printed. Depths 1 to 10 are tried on the validation set (each leaf keeps at least 5 matches).
-- **k nearest neighbours**: classifies a match with the majority result of the k most similar training matches (Euclidean distance on standardized inputs). Odd k from 1 to 31 are tried on the validation set, so the vote never ties.
+- **Decision tree** ([ml-cart](https://github.com/mljs/decision-tree-cart), CART with the Gini index): asks questions such as "line breaks ≤ value?" until it reaches a leaf with the majority result. Depths 1 to 10 are tried on the validation set.
+- **k nearest neighbours** ([ml-knn](https://github.com/mljs/knn)): classifies a match with the majority result of the k most similar training matches (Euclidean distance). Odd k from 1 to 31 are tried on the validation set, so the vote never ties.
 
-The depth and k with the best validation accuracy are kept (on a tie, the smaller one). Then the saved network, the tree and k-NN are each measured once on the test set: accuracy, precision and recall for each class, and the confusion matrix. Train the network first; the comparison stops if the saved network was trained on a different set of matches.
-
-Both classifiers are written from scratch in `src/classifiers` (about 250 lines), without extra libraries.
+The depth and k with the best validation accuracy are kept (on a tie, the smaller one). Then the saved network, the tree and k-NN are each measured once on the test set: accuracy, precision and recall for each class, and the confusion matrix ([ml-confusion-matrix](https://github.com/mljs/confusion-matrix)). Train the network first; the comparison stops if the saved network was trained on a different set of matches.
 
 ## Project structure
 
@@ -94,7 +92,7 @@ src/
 ├── database/      Drizzle schema, connection and MatchRepository
 ├── scraper/       NRL.com client, request throttling, match parser and scraper
 ├── network/       Dataset, scaler, model factory, trainer, experiments, model storage, predictor
-├── classifiers/   Decision tree, k nearest neighbours, metrics and the comparison
+├── classifiers/   Comparison of the network with a decision tree and k-NN (ml.js)
 ├── app/           Service container and use cases that connect the modules
 └── cli/           Ink terminal interface: components, screens and command parsing
 test/              Unit tests (node:test)

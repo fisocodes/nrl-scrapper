@@ -1,8 +1,7 @@
-import { ClassifierComparison, type ComparisonPlan, type ComparisonReport } from "../../classifiers/ClassifierComparison.js";
+import { compareClassifiers, type ComparisonPlan, type ComparisonReport } from "../../classifiers/ClassifierComparison.js";
 import { DEFAULT_COMPARISON_PLAN } from "../../classifiers/defaults.js";
 import { describeLayers } from "../../network/ModelFactory.js";
 import { Predictor } from "../../network/Predictor.js";
-import { FEATURE_NAMES } from "../../network/Sample.js";
 import { loadDatasetSplit } from "../loadDatasetSplit.js";
 import type { ServiceContainer } from "../ServiceContainer.js";
 
@@ -27,7 +26,7 @@ export class CompareClassifiers {
     const { hiddenLayers, epochs } = stored.metadata;
 
     try {
-      return new ClassifierComparison(FEATURE_NAMES).run(split, plan, {
+      return compareClassifiers(split, plan, {
         settings: `${describeLayers(hiddenLayers)} neurons, ${epochs} epochs`,
         predict: (rows) => predictor.classifyRows(rows),
       });

@@ -69,17 +69,11 @@ export function CompareScreen() {
         </Panel>
       </Box>
 
-      <Panel title={`Decision tree rules (first 3 levels of ${report.tree.leaves} leaves; values are home − away)`}>
-        {report.tree.rules.map((line, i) => (
-          <Text key={i}>{line}</Text>
-        ))}
-      </Panel>
-
       <Panel title="Test set results" color={theme.success}>
         <Table columns={RESULT_COLUMNS} rows={report.results} highlight={(row) => row === best} />
         <Box marginTop={1} flexDirection="column">
           <Text color={theme.muted}>P = precision, R = recall (sensitivity).</Text>
-          <Text color={theme.muted}>Always-home baseline: {formatPercent(report.baseline.test)}</Text>
+          <Text color={theme.muted}>Always-home baseline: {formatPercent(report.baselineAccuracy)}</Text>
         </Box>
       </Panel>
 
