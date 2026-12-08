@@ -7,6 +7,7 @@ The project has three parts:
 1. **Scraper**: downloads the statistics of every finished match from NRL.com.
 2. **Database**: stores matches, teams and statistics in PostgreSQL through Drizzle ORM.
 3. **Neural network**: trains a multilayer perceptron with TensorFlow.js that, given the statistics of a match, estimates the probability that the home team won.
+4. **Comparison**: measures the network against two simpler classifiers, a decision tree and k nearest neighbours, on the same data.
 
 Everything runs from a terminal interface built with [Ink](https://github.com/vadimdemedes/ink).
 
@@ -48,6 +49,7 @@ Run `npm start` to open the interactive menu, or run a command directly:
 | `npm run experiment` | Compares network architectures on the validation set |
 | `npm run train -- --layers 16 --epochs 40` | Trains the final model, evaluates it once on the test set and saves it |
 | `npm run predict -- 20261110110` | Classifies a stored match with the saved model |
+| `npm run compare` | Compares the saved network with a decision tree and k-NN on the test set |
 
 Options left out are asked for interactively. Run `npm start -- help` for the full list.
 
@@ -57,6 +59,7 @@ Options left out are asked for interactively. Run `npm start -- help` for the fu
 2. **Run the experiments.** Every architecture in the grid (no hidden layer; one layer of 4, 8 or 16 neurons; two layers of 4-2, 8-4 or 16-8) is trained with seeds 1 to 5. The table shows the average validation accuracy, its range and the average epoch at which the validation loss was lowest. The best row is highlighted with the command to train it.
 3. **Train the final model** with the chosen architecture and epoch count. This is the only step that uses the test set; report its accuracy as the final result and do not use it to tune the network.
 4. **Classify** matches with the saved model.
+5. **Compare** the saved network with the decision tree and k-NN (see below).
 
 ## How the model works
 
@@ -71,6 +74,17 @@ Options left out are asked for interactively. Run `npm start -- help` for the fu
 
 With 1909 matches from the 2013–2026 seasons (7 draws left out), every architecture in the grid reached between 86.9 % and 87.6 % mean validation accuracy, against 59.3 % for the baseline. The default final model is one hidden layer of 16 neurons trained for 40 epochs: it tied for the best validation accuracy (87.6 %) and reached its lowest validation loss after about 40 epochs. On the test set it scored 83.9 % (240 of 286 matches), against 53.1 % for the baseline. Line breaks and all run metres were the most important inputs. A network with no hidden layer reached the same validation accuracy, so the relation between these statistics and the result is almost linear.
 
+## Comparison with other classifiers
+
+`npm run compare` trains two classic classifiers on the same 11 inputs and the same training, validation and test sets as the network, then shows the three side by side.
+
+- **Decision tree** (CART with the Gini index): asks questions such as "line breaks (home − away) ≤ 0.5?" until it reaches a leaf with the majority result. It uses the raw values, so its rules read in real units; the first levels are printed. Depths 1 to 10 are tried on the validation set (each leaf keeps at least 5 matches).
+- **k nearest neighbours**: classifies a match with the majority result of the k most similar training matches (Euclidean distance on standardized inputs). Odd k from 1 to 31 are tried on the validation set, so the vote never ties.
+
+The depth and k with the best validation accuracy are kept (on a tie, the smaller one). Then the saved network, the tree and k-NN are each measured once on the test set: accuracy, precision and recall for each class, and the confusion matrix. Train the network first; the comparison stops if the saved network was trained on a different set of matches.
+
+Both classifiers are written from scratch in `src/classifiers` (about 250 lines), without extra libraries.
+
 ## Project structure
 
 ```
@@ -80,6 +94,7 @@ src/
 ├── database/      Drizzle schema, connection and MatchRepository
 ├── scraper/       NRL.com client, request throttling, match parser and scraper
 ├── network/       Dataset, scaler, model factory, trainer, experiments, model storage, predictor
+├── classifiers/   Decision tree, k nearest neighbours, metrics and the comparison
 ├── app/           Service container and use cases that connect the modules
 └── cli/           Ink terminal interface: components, screens and command parsing
 test/              Unit tests (node:test)

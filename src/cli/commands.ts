@@ -12,6 +12,7 @@ export type Command =
   | { readonly name: "experiment" }
   | { readonly name: "train"; readonly options?: TrainOptions }
   | { readonly name: "predict"; readonly matchId?: number }
+  | { readonly name: "compare" }
   | { readonly name: "help" };
 
 export const USAGE = `Usage: npm start -- [command] [options]
@@ -24,6 +25,7 @@ Commands:
   train --layers 8 --epochs 30   Train the final model, test it once and save it
                                  (--layers 8,4 for two hidden layers, 0 for none; --seed 1)
   predict <matchId>              Classify a stored match with the saved model
+  compare                        Compare the saved network with a decision tree and k-NN
   help                           Show this message`;
 
 export class CommandError extends Error {
@@ -62,6 +64,7 @@ export function parseCommand(argv: readonly string[]): Command {
       return { name: "menu" };
     case "status":
     case "experiment":
+    case "compare":
     case "help":
       return { name };
     case "scrape": {

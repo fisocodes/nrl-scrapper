@@ -6,6 +6,7 @@ import { Header } from "./components/Header.js";
 import { Menu, type MenuItem } from "./components/Menu.js";
 import { KeyHints } from "./components/Messages.js";
 import { ScreenProvider, type ScreenContextValue } from "./context.js";
+import { CompareScreen } from "./screens/CompareScreen.js";
 import { ExperimentScreen } from "./screens/ExperimentScreen.js";
 import { PredictScreen } from "./screens/PredictScreen.js";
 import { ScrapeScreen } from "./screens/ScrapeScreen.js";
@@ -21,6 +22,7 @@ const MENU_ITEMS: readonly MenuItem<MenuChoice>[] = [
   { label: "Run experiments", description: "Compare architectures on the validation set", value: "experiment" },
   { label: "Train final model", description: "Train, test once and save the network", value: "train" },
   { label: "Classify a match", description: "Use the saved network on a stored match", value: "predict" },
+  { label: "Compare classifiers", description: "Network vs decision tree vs k-NN on the test set", value: "compare" },
   { label: "Exit", description: "", value: "exit" },
 ];
 
@@ -30,6 +32,7 @@ const SUBTITLES: Record<ScreenCommand["name"], string> = {
   experiment: "Run experiments",
   train: "Train final model",
   predict: "Classify a match",
+  compare: "Compare classifiers",
 };
 
 interface AppProps {
@@ -98,5 +101,7 @@ function renderScreen(screen: ScreenCommand) {
       return <TrainScreen {...(screen.options ? { options: screen.options } : {})} />;
     case "predict":
       return <PredictScreen {...(screen.matchId !== undefined ? { matchId: screen.matchId } : {})} />;
+    case "compare":
+      return <CompareScreen />;
   }
 }

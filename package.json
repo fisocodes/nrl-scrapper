@@ -11,6 +11,7 @@
     "experiment": "tsx src/cli/index.tsx experiment",
     "train": "tsx src/cli/index.tsx train",
     "predict": "tsx src/cli/index.tsx predict",
+    "compare": "tsx src/cli/index.tsx compare",
     "db:push": "drizzle-kit push",
     "db:generate": "drizzle-kit generate",
     "typecheck": "tsc --noEmit",
